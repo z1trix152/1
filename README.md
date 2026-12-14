@@ -1,138 +1,143 @@
 ```lua
 local sampev = require("samp.events")
 local ffi = require("ffi")
-local l1I0l = false
-local I0l1I = 0
-local l0I1l = -1
-local l1I10 = 0
-local I01Il = {I1l0I = 6.5, l10Il = 22.0, I01lI = -0.15, l01Il = 70.0, I10lI = 3, l1l0I = 0.022, l1I1l = 200.0}
-local l0001 = {"DAM_armL_frmBK", "DAM_armL_frmFT", "DAM_armL_frmLT", "DAM_armR_frmBK", "DAM_armR_frmFT", "DAM_armR_frmRT", "DAM_LegL_frmBK", "DAM_LegL_frmFT", "DAM_LegL_frmLT", "DAM_LegR_frmBK", "DAM_LegR_frmFT", "DAM_LegR_frmRT", "DAM_stomach_frmBK", "DAM_stomach_frmFT", "DAM_stomach_frmLT", "DAM_stomach_frmRT"}
-local I0110 = ffi.cast("int (__thiscall*)(void*, float*, int, bool)", 0x5E4280)
-function l1001(I1100)
-if I1100 > math.pi then return I1100 - math.pi * 2 elseif I1100 < -math.pi then return I1100 + math.pi * 2 end
-return I1100
+local xA1b = false
+local xA2c = 0
+local xA3d = -1
+local xA4e = 0
+local xA5f = {xB1a = 6.5, xB2b = 22.0, xB3c = -0.15, xB4d = 70.0, xB5e = 3, xB6f = 0.022, xB7g = 200.0}
+local xC1a = {"DAM_armL_frmBK", "DAM_armL_frmFT", "DAM_armL_frmLT", "DAM_armR_frmBK", "DAM_armR_frmFT", "DAM_armR_frmRT", "DAM_LegL_frmBK", "DAM_LegL_frmFT", "DAM_LegL_frmLT", "DAM_LegR_frmBK", "DAM_LegR_frmFT", "DAM_LegR_frmRT", "DAM_stomach_frmBK", "DAM_stomach_frmFT", "DAM_stomach_frmLT", "DAM_stomach_frmRT"}
+local xD1a = ffi.cast("int (__thiscall*)(void*, float*, int, bool)", 0x5E4280)
+local function xE1a(xE1b)
+if xE1b > math.pi then return xE1b - math.pi * 2 elseif xE1b < -math.pi then return xE1b + math.pi * 2 end
+return xE1b
 end
-function I101l(l0011, I1101)
-if doesCharExist(I1101) then
-local l1011 = getCharPointer(I1101)
-if l1011 ~= 0 then
-local I0101 = ffi.new("float[3]")
-I0110(ffi.cast("void*", l1011), I0101, l0011, true)
-return true, I0101[0], I0101[1], I0101[2] + I01Il.I01lI
+local function xE2a(xE2b, xE2c)
+if doesCharExist(xE2c) then
+local xE2d = getCharPointer(xE2c)
+if xE2d ~= 0 then
+local xE2e = ffi.new("float[3]")
+xD1a(ffi.cast("void*", xE2d), xE2e, xE2b, true)
+return true, xE2e[0], xE2e[1], xE2e[2] + xA5f.xB3c
 end
 end
 return false, 0, 0, 0
 end
-function l0101()
-for _, I1010 in pairs(l0001) do
-if isCharPlayingAnim(PLAYER_PED, I1010) then return false end
+local function xE3a()
+for _, xE3b in pairs(xC1a) do
+if isCharPlayingAnim(PLAYER_PED, xE3b) then return false end
 end
 return true
 end
-function I1111(l0000)
-local I0000 = os.clock()
-if l0000 == -1 then l0I1l = -1 return true end
-if l0I1l ~= -1 and (not doesCharExist(l0I1l) or isCharDead(l0I1l)) then l1I10 = I0000 + 0.3 l0I1l = -1 return false end
-if I0000 < l1I10 then return false end
-if l0I1l ~= -1 and l0000 ~= l0I1l then l1I10 = I0000 + 0.25 l0I1l = l0000 return false end
-l0I1l = l0000
+local function xE4a(xE4b)
+local xE4c = os.clock()
+if xE4b == -1 then xA3d = -1 return true end
+if xA3d ~= -1 and (not doesCharExist(xA3d) or isCharDead(xA3d)) then xA4e = xE4c + 0.3 xA3d = -1 return false end
+if xE4c < xA4e then return false end
+if xA3d ~= -1 and xE4b ~= xA3d then xA4e = xE4c + 0.25 xA3d = xE4b return false end
+xA3d = xE4b
 return true
 end
-function l0010(I1110)
-local I1001, l0110, I1100 = 35.0, I1110, -1
-local l1001, I1100, I101l = getCharCoordinates(PLAYER_PED)
-for l0011 = 0, sampGetMaxPlayerId(true) do
-if sampIsPlayerConnected(l0011) then
-local I1101, l1011 = sampGetCharHandleBySampPlayerId(l0011)
-if I1101 and isCharOnScreen(l1011) and not isCharDead(l1011) then
-local I0101, I1010, I1111, l0000 = I101l(I01Il.I10lI, l1011)
-if I0101 then
-local I0000 = math.sqrt((I1010 - l1001) ^ 2 + (I1111 - I1100) ^ 2 + (l0000 - I101l) ^ 2)
-if I0000 <= I1001 then
-local l0l1I, I1I0l, l10lI = getActiveCameraCoordinates()
-local I001l, l001I, I110l = l0l1I - I1010, I1I0l - I1111, l10lI - l0000
-local l101I = math.abs(l10lI - l0000)
-local I010l = I1110 * (1 + l101I / 10)
-local l010I = I01Il.l01Il / 70.0
-local l110I = isWidescreenOnInOptions() and (0.0778 * l010I) or (0.103 * l010I)
-local I1l0I = math.atan2(l001I, I001l) + 0.04253
-local l01Il = math.atan2(math.sqrt(I001l * I001l + l001I * l001I), I110l) - math.pi / 2 - l110I
-local I10lI = representIntAsFloat(readMemory(0xB6F258, 4, false))
-local I01lI = representIntAsFloat(readMemory(0xB6F248, 4, false))
-local l011I = math.sqrt(l1001(I1l0I - I10lI) ^ 2 + l1001(l01Il - I01lI) ^ 2) * 57.2957795131
-if l011I <= I010l and l011I < l0110 then
-l0110 = l011I
-I1100 = l1011
+local function xE5a(xE5b)
+local xE5c = 35.0
+local xE5d = xE5b
+local xE5e = -1
+local xE5f, xE5g, xE5h = getCharCoordinates(PLAYER_PED)
+for xE5i = 0, sampGetMaxPlayerId(true) do
+if sampIsPlayerConnected(xE5i) then
+local xE5j, xE5k = sampGetCharHandleBySampPlayerId(xE5i)
+if xE5j and isCharOnScreen(xE5k) and not isCharDead(xE5k) then
+local xE5l, xE5m, xE5n, xE5o = xE2a(xA5f.xB5e, xE5k)
+if xE5l then
+local xE5p = math.sqrt((xE5m - xE5f) ^ 2 + (xE5n - xE5g) ^ 2 + (xE5o - xE5h) ^ 2)
+if xE5p <= xE5c then
+local xE5q, xE5r, xE5s = getActiveCameraCoordinates()
+local xE5t = xE5q - xE5m
+local xE5u = xE5r - xE5n
+local xE5v = xE5s - xE5o
+local xE5w = math.abs(xE5s - xE5o)
+local xE5x = xE5b * (1 + xE5w / 10)
+local xE5y = xA5f.xB4d / 70.0
+local xE5z = isWidescreenOnInOptions() and (0.0778 * xE5y) or (0.103 * xE5y)
+local xF1a = math.atan2(xE5u, xE5t) + 0.04253
+local xF1b = math.atan2(math.sqrt(xE5t * xE5t + xE5u * xE5u), xE5v) - math.pi / 2 - xE5z
+local xF1c = representIntAsFloat(readMemory(0xB6F258, 4, false))
+local xF1d = representIntAsFloat(readMemory(0xB6F248, 4, false))
+local xF1e = math.sqrt(xE1a(xF1a - xF1c) ^ 2 + xE1a(xF1b - xF1d) ^ 2) * 57.2957795131
+if xF1e <= xE5x and xF1e < xE5d then
+xE5d = xF1e
+xE5e = xE5k
 end
 end
 end
 end
 end
 end
-return I1100
+return xE5e
 end
-function sampev.onSendBulletSync(l1I0l)
-if l1I0l then I0l1I = os.clock() + 0.25 end
+function sampev.onSendBulletSync(xG1a)
+if xG1a then xA2c = os.clock() + 0.25 end
 end
-function I1110(l1001)
-if l1I0l and os.clock() < I0l1I then
-local I1100 = l0010(I01Il.I1l0I)
-if not I1111(I1100) then return end
-if I1100 ~= -1 then
-local l101l, l0011 = sampGetPlayerIdByCharHandle(I1100)
-if l101l and sampIsPlayerConnected(l0011) then
-if not l0101() then return end
-if sampIsPlayerPaused(l0011) then return end
-local I1101, l1011, I0101 = getActiveCameraCoordinates()
-local I1010, I1111, l0000, I0000 = I101l(I01Il.I10lI, I1100)
-if I1010 and isLineOfSightClear(I1101, l1011, I0101, I1111, l0000, I0000, true, true, false, true, true) then
-local l0l1I, I1I0l, l10lI = I1101 - I1111, l1011 - l0000, I0101 - I0000
-local I001l = I01Il.l01Il / 70.0
-local l001I = isWidescreenOnInOptions() and (0.0778 * I001l) or (0.103 * I001l)
-local I110l = math.atan2(I1I0l, l0l1I) + 0.04253
-local l101I = math.atan2(math.sqrt(l0l1I * l0l1I + I1I0l * I1I0l), l10lI) - math.pi / 2 - l001I
-local I010l = representIntAsFloat(readMemory(0xB6F258, 4, false))
-local l010I = representIntAsFloat(readMemory(0xB6F248, 4, false))
-local l110I = l1001(I110l - I010l)
-local I1l0I = l1001(l101I - l010I)
-local l01Il = l1001 * I01Il.l1I1l
-local I10lI = (l110I / I01Il.l10Il) * l01Il
-local I01lI = (I1l0I / I01Il.l10Il) * l01Il
-local l011I = I01Il.l1l0I * l01Il
-if math.abs(I10lI) > l011I then I10lI = (I10lI > 0) and l011I or -l011I end
-if math.abs(I01lI) > l011I then I01lI = (I01lI > 0) and l011I or -l011I end
-setCameraPositionUnfixed(l010I + I01lI, I010l + I10lI)
+local function xH1a(xH1b)
+if xA1b and os.clock() < xA2c then
+local xH1c = xE5a(xA5f.xB1a)
+if not xE4a(xH1c) then return end
+if xH1c ~= -1 then
+local xH1d, xH1e = sampGetPlayerIdByCharHandle(xH1c)
+if xH1d and sampIsPlayerConnected(xH1e) then
+if not xE3a() then return end
+if sampIsPlayerPaused(xH1e) then return end
+local xH1f, xH1g, xH1h = getActiveCameraCoordinates()
+local xH1i, xH1j, xH1k, xH1l = xE2a(xA5f.xB5e, xH1c)
+if xH1i and isLineOfSightClear(xH1f, xH1g, xH1h, xH1j, xH1k, xH1l, true, true, false, true, true) then
+local xH1m = xH1f - xH1j
+local xH1n = xH1g - xH1k
+local xH1o = xH1h - xH1l
+local xH1p = xA5f.xB4d / 70.0
+local xH1q = isWidescreenOnInOptions() and (0.0778 * xH1p) or (0.103 * xH1p)
+local xH1r = math.atan2(xH1n, xH1m) + 0.04253
+local xH1s = math.atan2(math.sqrt(xH1m * xH1m + xH1n * xH1n), xH1o) - math.pi / 2 - xH1q
+local xH1t = representIntAsFloat(readMemory(0xB6F258, 4, false))
+local xH1u = representIntAsFloat(readMemory(0xB6F248, 4, false))
+local xH1v = xE1a(xH1r - xH1t)
+local xH1w = xE1a(xH1s - xH1u)
+local xH1x = xH1b * xA5f.xB7g
+local xH1y = (xH1v / xA5f.xB2b) * xH1x
+local xH1z = (xH1w / xA5f.xB2b) * xH1x
+local xJ1a = xA5f.xB6f * xH1x
+if math.abs(xH1y) > xJ1a then xH1y = (xH1y > 0) and xJ1a or -xJ1a end
+if math.abs(xH1z) > xJ1a then xH1z = (xH1z > 0) and xJ1a or -xJ1a end
+setCameraPositionUnfixed(xH1u + xH1z, xH1t + xH1y)
 end
 end
 end
 else
-l0I1l = -1
-l1I10 = 0
+xA3d = -1
+xA4e = 0
 end
 end
 function main()
 while not isSampAvailable() do wait(100) end
 sampRegisterChatCommand("ihfist", function()
-local l1I1l = doesFileExist(getWorkingDirectory() .. "\\Gangmaster.lua")
-if not l1I1l then
+local xK1a = doesFileExist(getWorkingDirectory() .. "\\Gangmaster.lua")
+if not xK1a then
 sampAddChatMessage("гангмастер не найден, соррррчик)", -1)
-l1I0l = false
-sampfuncsLog(tostring(l1I0l))
+xA1b = false
+sampfuncsLog(tostring(xA1b))
 return
 end
-l1I0l = not l1I0l
-sampAddChatMessage("Gangmaster.lua: " .. tostring(l1I0l), -1)
-sampfuncsLog(tostring(l1I0l))
+xA1b = not xA1b
+sampAddChatMessage("Gangmaster.lua: " .. tostring(xA1b), -1)
+sampfuncsLog(tostring(xA1b))
 end)
-local I1001 = os.clock()
+local xK1b = os.clock()
 while true do
 wait(0)
-local l0110 = os.clock()
-local I1100 = l0110 - I1001
-I1001 = l0110
-if I1100 > 0.1 then I1100 = 0.1 end
-I1110(I1100)
+local xK1c = os.clock()
+local xK1d = xK1c - xK1b
+xK1b = xK1c
+if xK1d > 0.1 then xK1d = 0.1 end
+xH1a(xK1d)
 end
 end
-
 ```
