@@ -2,11 +2,12 @@
 local l1I0l = require("lib.samp.events")
 local ffi = require("ffi")
 local I0l1I = false
-local l0I1l = {I1l0I = 45.0, l10Il = 7.0, I01lI = -0.15, l01Il = 70.0, I10lI = 3, l1l0I = 200.0}
+local l0I1l = {I1l0I = 35.0, l10Il = 32.0, I01lI = -0.15, l01Il = 70.0, I10lI = 3, l1l0I = 200.0}
 local l1I10 = ffi.cast("int (__thiscall*)(void*, float*, int, bool)", 0x5E4280)
 function I01Il(l011I)
-local I1110 = (l011I > math.pi) and (l011I - math.pi * 2) or ((l011I < -math.pi) and (l011I + math.pi * 2) or l011I)
-return I1110
+while l011I > math.pi do l011I = l011I - math.pi * 2 end
+while l011I < -math.pi do l011I = l011I + math.pi * 2 end
+return l011I
 end
 function l0001(I0001, l1110)
 if doesCharExist(l1110) then
@@ -71,14 +72,14 @@ local l0010 = l0I1l.l01Il / 70.0
 local I0110 = isWidescreenOnInOptions() and (0.0778 * l0010) or (0.103 * l0010)
 local l1001 = math.atan2(l0000, I1111) + 0.04253
 local I1100 = math.atan2(math.sqrt(I1111 * I1111 + l0000 * l0000), I0000) - math.pi / 2 - I0110
-local I101l = I01Il(representIntAsFloat(readMemory(0xB6F258, 4, false)))
-local l0011 = I01Il(representIntAsFloat(readMemory(0xB6F248, 4, false)))
-local I1101 = math.sqrt((l1001 - I101l) ^ 2 + (I1100 - l0011) ^ 2) * 57.2957795131
-if I1101 <= l0I1l.I1l0I then
-local l1011 = math.min(1.0, (1.0 / l0I1l.l10Il) * I1010)
-local I0101 = (l1001 - I101l) * l1011
-local l0101 = (I1100 - l0011) * l1011
-setCameraPositionUnfixed(l0011 + l0101, I101l + I0101)
+local I101l = representIntAsFloat(readMemory(0xB6F258, 4, false))
+local l0011 = representIntAsFloat(readMemory(0xB6F248, 4, false))
+local I1101 = I01Il(l1001 - I101l)
+local l1011 = I01Il(I1100 - l0011)
+local I0101 = math.sqrt(I1101 ^ 2 + l1011 ^ 2) * 57.2957795131
+if I0101 <= l0I1l.I1l0I then
+local l0101 = math.min(1.0, (1.0 / l0I1l.l10Il) * I1010)
+setCameraPositionUnfixed(l0011 + l1011 * l0101, I101l + I1101 * l0101)
 end
 end
 end
